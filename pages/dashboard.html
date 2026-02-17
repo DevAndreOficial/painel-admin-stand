@@ -319,8 +319,26 @@
 
     <!-- Load Components -->
     <script>
-        // Update user info
+        // Sidebar functions
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        // Close sidebar when clicking on overlay
         document.addEventListener('DOMContentLoaded', function () {
+            const overlay = document.getElementById('sidebarOverlay');
+            overlay.addEventListener('click', closeSidebar);
+
             const userType = getUserType();
             const userName = document.getElementById('userName');
             const userRole = document.getElementById('userRole');
