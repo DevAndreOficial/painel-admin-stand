@@ -1,136 +1,89 @@
-// Global App Functions
+// Global App Functions (Bootstrap-friendly)
 
-// Check if user is logged in
-/*
 function checkLogin() {
-    if (!localStorage.getItem('isLoggedIn')) {
-        window.location.href = '../../index.html';
-    }
+    // placeholder: do not redirect during local development
+    return true;
 }
-*/
 
-// Get user type
 function getUserType() {
     return localStorage.getItem('userType') || 'admin';
 }
 
-// Logout
 function logout() {
     localStorage.clear();
     window.location.href = '../../index.html';
 }
 
-// Toggle Sidebar
+// Sidebar toggle for mobile: shows/hides sidebar and an overlay element
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('sidebarOverlay');
-    
-    if (sidebar) {
-        sidebar.classList.toggle('translate-x-0');
-        sidebar.classList.toggle('-translate-x-full');
-        
-        if (overlay) {
-            overlay.classList.toggle('hidden');
-        }
+    let overlay = document.getElementById('sidebarOverlay');
+    if (!sidebar) return;
+
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'sidebarOverlay';
+        overlay.style.position = 'fixed';
+        overlay.style.inset = '0';
+        overlay.style.background = 'rgba(0,0,0,0.4)';
+        overlay.style.zIndex = '900';
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', closeSidebar);
     }
+
+    const hidden = sidebar.classList.contains('d-none');
+    sidebar.classList.toggle('d-none', !hidden);
+    overlay.style.display = hidden ? 'block' : 'none';
 }
 
-// Close Sidebar
 function closeSidebar() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
-    
-    if (sidebar) {
-        sidebar.classList.add('-translate-x-full');
-        sidebar.classList.remove('translate-x-0');
-        
-        if (overlay) {
-            overlay.classList.add('hidden');
-        }
-    }
+    if (sidebar) sidebar.classList.add('d-none');
+    if (overlay) overlay.style.display = 'none';
 }
 
-// Toggle Modal
-function toggleModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.toggle('hidden');
-    }
-}
-
-// Open Modal
+// Simple helpers for modals using Bootstrap's Modal API
 function openModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.remove('hidden');
-    }
+    const el = document.getElementById(modalId);
+    if (el) new bootstrap.Modal(el).show();
 }
 
-// Close Modal
 function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.add('hidden');
+    const el = document.getElementById(modalId);
+    if (el) {
+        const inst = bootstrap.Modal.getInstance(el);
+        if (inst) inst.hide();
     }
 }
 
-// Toggle Dropdown
-function toggleDropdown(dropdownId) {
-    const dropdown = document.getElementById(dropdownId);
-    if (dropdown) {
-        dropdown.classList.toggle('hidden');
-    }
-}
-
-// Close all dropdowns
-function closeAllDropdowns() {
-    const dropdowns = document.querySelectorAll('[id$="Dropdown"]');
-    dropdowns.forEach(dropdown => {
-        dropdown.classList.add('hidden');
-    });
-}
-
-// Format Currency
+// Format helpers
 function formatCurrency(value) {
-    return new Intl.NumberFormat('pt-AO', {
-        style: 'currency',
-        currency: 'AOA'
-    }).format(value);
+    return new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(value);
 }
 
-// Format Date
 function formatDate(date) {
     return new Intl.DateTimeFormat('pt-AO').format(new Date(date));
 }
 
-// Export PDF (Simulation)
-function exportPDF(filename) {
-    alert(`Exportação de PDF simulada: ${filename}`);
-}
-
-// Close sidebar when clicking outside
-document.addEventListener('DOMContentLoaded', function() {
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-    if (sidebarOverlay) {
-        sidebarOverlay.addEventListener('click', closeSidebar);
-    }
-
-    // Close dropdowns when clicking elsewhere
-    document.addEventListener('click', function(event) {
-        if (!event.target.closest('[class*="dropdown"]')) {
-            closeAllDropdowns();
-        }
-    });
-
-    // Close modals when clicking overlay
-    const modals = document.querySelectorAll('[id$="Modal"]');
-    modals.forEach(modal => {
-        modal.addEventListener('click', function(e) {
-            if (e.target === this) {
-                this.classList.add('hidden');
-            }
+// Generic client-side table filter (text contained in row)
+function attachTableFilter(inputSelector, tbodySelector) {
+    const input = document.querySelector(inputSelector);
+    const tbody = document.querySelector(tbodySelector);
+    if (!input || !tbody) return;
+    input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        Array.from(tbody.rows).forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = q === '' || text.includes(q) ? '' : 'none';
         });
     });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Attach overlay close if overlay exists
+    const overlay = document.getElementById('sidebarOverlay');
+    if (overlay) overlay.addEventListener('click', closeSidebar);
 });
 
 // Initialize page
