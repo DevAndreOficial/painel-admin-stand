@@ -5,307 +5,473 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Stand</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../assets/css/global.css">
+    <style>
+        body {
+            background-color: #f9fafb;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: white;
+            border-right: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 950;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #2563eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .nav-link:hover {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .nav-link i {
+            width: 20px;
+        }
+
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .user-info {
+            flex: 1;
+            margin-left: 0.75rem;
+        }
+
+        .user-info p {
+            margin: 0;
+            font-size: 0.875rem;
+        }
+
+        .user-info .name {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .user-info .role {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 940;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .table-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table-header h3 {
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .badge-custom {
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                width: 250px;
+            }
+
+            .sidebar.hidden {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-user {
+                display: none;
+            }
+        }
+
+        .toggle-sidebar-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #4b5563;
+        }
+
+        @media (max-width: 991px) {
+            .toggle-sidebar-btn {
+                display: block;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-gray-50">
-    <div class="flex h-screen">
-        <!-- Sidebar -->
-        <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden transition-all">
+<body class="bg-light">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <h5 style="margin: 0; color: #1f2937;">Stand</h5>
+                    <small style="color: #6b7280;">Dashboard</small>
+                </div>
+            </div>
+            <button class="btn btn-link p-0 d-lg-none" onclick="closeSidebar()" style="color: #6b7280;">
+                <i class="bi bi-x-lg"></i>
+            </button>
         </div>
 
-        <aside id="sidebar"
-            class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-200 shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-50 overflow-y-auto">
-            <!-- Sidebar Header -->
-            <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
-                            </path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="font-bold text-gray-900">Stand</h2>
-                        <p class="text-xs text-gray-500">Dashboard</p>
-                    </div>
-                </div>
-                <button onclick="closeSidebar()" class="lg:hidden text-gray-500 hover:text-gray-700">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                        </path>
-                    </svg>
-                </button>
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link" style="background-color: #f3f4f6; color: #2563eb;">
+                <i class="bi bi-house-door"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="automoveis.html" class="nav-link">
+                <i class="bi bi-car-front"></i>
+                <span>Automóveis</span>
+            </a>
+            <a href="clientes.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Clientes</span>
+            </a>
+            <a href="pagamentos.html" class="nav-link">
+                <i class="bi bi-credit-card"></i>
+                <span>Pagamentos</span>
+            </a>
+            <a href="website.html" class="nav-link">
+                <i class="bi bi-globe"></i>
+                <span>Website</span>
+            </a>
+            <a href="relatorios.html" class="nav-link">
+                <i class="bi bi-bar-chart"></i>
+                <span>Relatórios</span>
+            </a>
+        </nav>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-user">
+            <div class="user-avatar" id="userInitial">A</div>
+            <div class="user-info">
+                <p class="name" id="userName">Admin</p>
+                <p class="role" id="userRole">Administrador</p>
             </div>
+            <button class="btn btn-link p-0" onclick="logout()" title="Sair" style="color: #6b7280;">
+                <i class="bi bi-box-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
 
-            <!-- Navigation -->
-            <nav class="p-6 space-y-2">
-                <!-- Dashboard -->
-                <a href="dashboard.html"
-                    class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 16l4-4m0 0l4-4m-4 4L9 8m4 4l4 4">
-                        </path>
-                    </svg>
-                    <span class="text-gray-900 font-medium">Dashboard</span>
-                </a>
-
-                <!-- Automóveis -->
-                <a href="automoveis.html"
-                    class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 10c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm0 0c-1.657 0-3 1.343-3 3v5h6v-5c0-1.657-1.343-3-3-3z">
-                        </path>
-                    </svg>
-                    <span class="text-gray-900 font-medium">Automóveis</span>
-                </a>
-
-                <!-- Clientes -->
-                <a href="clientes.html"
-                    class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 4.354a4 4 0 110 5.292M15 12H9m0 0a4 4 0 008 0m-8 0v5a2 2 0 104 0v-5m0 0H9m0 0a4 4 0 008 0">
-                        </path>
-                    </svg>
-                    <span class="text-gray-900 font-medium">Clientes</span>
-                </a>
-
-                <!-- Pagamentos -->
-                <a href="pagamentos.html"
-                    class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 10h18M7 15h10m4 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-                    </svg>
-                    <span class="text-gray-900 font-medium">Pagamentos</span>
-                </a>
-
-                <!-- Website -->
-                <a href="website.html"
-                    class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                    <span class="text-gray-900 font-medium">Website</span>
-                </a>
-
-                <!-- Relatórios -->
-                <a href="relatorios.html"
-                    class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
-                        </path>
-                    </svg>
-                    <span class="text-gray-900 font-medium">Relatórios</span>
-                </a>
-            </nav>
-
-            <!-- User Profile Section -->
-            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-200 bg-gray-50">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-3">
-                        <div
-                            class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                            <span id="userInitial">A</span>
-                        </div>
-                        <div class="flex-1">
-                            <p class="text-sm font-semibold text-gray-900" id="userName">Admin</p>
-                            <p class="text-xs text-gray-500" id="userRole">Administrador</p>
-                        </div>
-                    </div>
-                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700" title="Sair">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                            </path>
-                        </svg>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="toggle-sidebar-btn" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
                     </button>
+                    <h1 class="h4 mb-0" id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="input-group" style="max-width: 300px; display: none;">
+                        <span class="input-group-text bg-light border-0">
+                            <i class="bi bi-search text-secondary"></i>
+                        </span>
+                        <input type="text" class="form-control bg-light border-0" placeholder="Pesquisar...">
+                    </div>
+                    <button class="btn btn-link position-relative p-0" style="color: #4b5563;">
+                        <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" style="width: 8px; height: 8px;"></span>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn btn-link p-0 d-flex align-items-center gap-2" style="color: #4b5563;" data-bs-toggle="dropdown">
+                            <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.75rem;" id="headerUserInitial">A</div>
+                            <i class="bi bi-chevron-down" style="font-size: 0.75rem;"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Definições</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Sair</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </aside>
+        </header>
 
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- Header -->
-            <div id="headerContainer"></div>
-
-            <!-- Page Content -->
-            <main class="flex-1 overflow-auto">
-                <div class="max-w-7xl mx-auto p-4 md:p-8">
-                    <!-- Stats Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                        <!-- Total Automóveis -->
-                        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-600 text-sm font-medium">Total Automóveis</p>
-                                    <p class="text-3xl font-bold text-gray-900 mt-2">48</p>
-                                </div>
-                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
-                                        </path>
-                                    </svg>
-                                </div>
+        <!-- Page Content -->
+        <main class="p-4 p-md-5">
+            <div class="container-fluid">
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-5">
+                    <!-- Total Automóveis -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div>
+                                <p class="text-secondary mb-2">Total Automóveis</p>
+                                <h3 class="mb-0" style="font-size: 2rem; font-weight: 700; color: #1f2937;">48</h3>
                             </div>
-                        </div>
-
-                        <!-- Automóveis Vendidos -->
-                        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-600 text-sm font-medium">Vendidos (Mês)</p>
-                                    <p class="text-3xl font-bold text-gray-900 mt-2">12</p>
-                                </div>
-                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Total Clientes -->
-                        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-600 text-sm font-medium">Total Clientes</p>
-                                    <p class="text-3xl font-bold text-gray-900 mt-2">156</p>
-                                </div>
-                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 4.354a4 4 0 110 5.292M15 12H9m0 0a4 4 0 008 0m-8 0v5a2 2 0 104 0v-5m0 0H9m0 0a4 4 0 008 0">
-                                        </path>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Receita Mensal -->
-                        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-600 text-sm font-medium">Receita (Mês)</p>
-                                    <p class="text-2xl font-bold text-gray-900 mt-2">65M AOA</p>
-                                </div>
-                                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
-                                        </path>
-                                    </svg>
-                                </div>
+                            <div class="stat-icon" style="background-color: #dbeafe; color: #2563eb;">
+                                <i class="bi bi-check-circle"></i>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tables Section -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <!-- Latest Vehicles -->
-                        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                            <div class="p-6 border-b border-gray-200">
-                                <h3 class="text-lg font-bold text-gray-900">Últimos Automóveis</h3>
+                    <!-- Automóveis Vendidos -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div>
+                                <p class="text-secondary mb-2">Vendidos (Mês)</p>
+                                <h3 class="mb-0" style="font-size: 2rem; font-weight: 700; color: #1f2937;">12</h3>
                             </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-sm">
-                                    <thead class="bg-gray-50 border-b border-gray-200">
+                            <div class="stat-icon" style="background-color: #dcfce7; color: #16a34a;">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Clientes -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div>
+                                <p class="text-secondary mb-2">Total Clientes</p>
+                                <h3 class="mb-0" style="font-size: 2rem; font-weight: 700; color: #1f2937;">156</h3>
+                            </div>
+                            <div class="stat-icon" style="background-color: #ede9fe; color: #7c3aed;">
+                                <i class="bi bi-people"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Receita Mensal -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <div>
+                                <p class="text-secondary mb-2">Receita (Mês)</p>
+                                <h3 class="mb-0" style="font-size: 1.75rem; font-weight: 700; color: #1f2937;">65M AOA</h3>
+                            </div>
+                            <div class="stat-icon" style="background-color: #fed7aa; color: #ea580c;">
+                                <i class="bi bi-credit-card"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Section -->
+                <div class="row g-4">
+                    <!-- Latest Vehicles -->
+                    <div class="col-12 col-lg-6">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3>Últimos Automóveis</h3>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
                                         <tr>
-                                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Marca/Modelo
-                                            </th>
-                                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Preço</th>
-                                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Status</th>
+                                            <th class="text-secondary fw-6">Marca/Modelo</th>
+                                            <th class="text-secondary fw-6">Preço</th>
+                                            <th class="text-secondary fw-6">Status</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-gray-200">
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Toyota Corolla</td>
-                                            <td class="px-6 py-4 text-gray-600">5.500.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span>
-                                            </td>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-500">Toyota Corolla</td>
+                                            <td>5.500.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span></td>
                                         </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Honda Civic</td>
-                                            <td class="px-6 py-4 text-gray-600">6.200.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span>
-                                            </td>
+                                        <tr>
+                                            <td class="fw-500">Honda Civic</td>
+                                            <td>6.200.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span></td>
                                         </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Hyundai i30</td>
-                                            <td class="px-6 py-4 text-gray-600">4.800.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Vendido</span>
-                                            </td>
+                                        <tr>
+                                            <td class="fw-500">Hyundai i30</td>
+                                            <td>4.800.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #fee2e2; color: #991b1b;">Vendido</span></td>
                                         </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Volkswagen Golf</td>
-                                            <td class="px-6 py-4 text-gray-600">5.950.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span>
-                                            </td>
+                                        <tr>
+                                            <td class="fw-500">Volkswagen Golf</td>
+                                            <td>5.950.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Latest Payments -->
-                        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                            <div class="p-6 border-b border-gray-200">
-                                <h3 class="text-lg font-bold text-gray-900">Últimos Pagamentos</h3>
+                    <!-- Latest Payments -->
+                    <div class="col-12 col-lg-6">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3>Últimos Pagamentos</h3>
                             </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-sm">
-                                    <thead class="bg-gray-50 border-b border-gray-200">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
                                         <tr>
-                                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Cliente</th>
-                                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Valor</th>
-                                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Método</th>
+                                            <th class="text-secondary fw-6">Cliente</th>
+                                            <th class="text-secondary fw-6">Valor</th>
+                                            <th class="text-secondary fw-6">Método</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-gray-200">
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">João Silva</td>
-                                            <td class="px-6 py-4 text-gray-600">5.500.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Transferência</span>
-                                            </td>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-500">João Silva</td>
+                                            <td>5.500.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Transferência</span></td>
                                         </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Maria Santos</td>
-                                            <td class="px-6 py-4 text-gray-600">6.200.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Cash</span>
-                                            </td>
+                                        <tr>
+                                            <td class="fw-500">Maria Santos</td>
+                                            <td>6.200.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Cash</span></td>
                                         </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Carlos Oliveira</td>
-                                            <td class="px-6 py-4 text-gray-600">4.800.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Multicaixa</span>
-                                            </td>
+                                        <tr>
+                                            <td class="fw-500">Carlos Oliveira</td>
+                                            <td>4.800.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #ede9fe; color: #5b21b6;">Multicaixa</span></td>
                                         </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-6 py-4 text-gray-900 font-medium">Ana Costa</td>
-                                            <td class="px-6 py-4 text-gray-600">5.950.000 AOA</td>
-                                            <td class="px-6 py-4"><span
-                                                    class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Transferência</span>
-                                            </td>
+                                        <tr>
+                                            <td class="fw-500">Ana Costa</td>
+                                            <td>5.950.000 AOA</td>
+                                            <td><span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Transferência</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -313,58 +479,54 @@
                         </div>
                     </div>
                 </div>
-            </main>
-        </div>
+            </div>
+        </main>
     </div>
 
-    <!-- Load Components -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
         // Sidebar functions
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
+            sidebar.classList.toggle('hidden');
+            overlay.classList.toggle('show');
         }
 
         function closeSidebar() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
-            sidebar.classList.add('-translate-x-full');
-            overlay.classList.add('hidden');
+            sidebar.classList.add('hidden');
+            overlay.classList.remove('show');
         }
 
         // Close sidebar when clicking on overlay
         document.addEventListener('DOMContentLoaded', function () {
             const overlay = document.getElementById('sidebarOverlay');
-            overlay.addEventListener('click', closeSidebar);
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
 
-            const userType = getUserType();
+            // Update user info
+            const userType = getUserType ? getUserType() : 'admin';
             const userName = document.getElementById('userName');
             const userRole = document.getElementById('userRole');
             const userInitial = document.getElementById('userInitial');
+            const headerUserInitial = document.getElementById('headerUserInitial');
 
             if (userType === 'vendedor') {
                 userName.textContent = 'João Silva';
                 userRole.textContent = 'Vendedor';
                 userInitial.textContent = 'J';
+                headerUserInitial.textContent = 'J';
             } else {
                 userName.textContent = 'Admin';
                 userRole.textContent = 'Administrador';
                 userInitial.textContent = 'A';
+                headerUserInitial.textContent = 'A';
             }
-
-            fetch('../components/header.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('headerContainer').innerHTML = html;
-                    document.getElementById('pageTitle').textContent = 'Dashboard';
-                    // Reload scripts
-                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
-                    scripts.forEach(script => {
-                        eval(script.textContent);
-                    });
-                });
         });
     </script>
     <script src="../assets/js/app.js"></script>

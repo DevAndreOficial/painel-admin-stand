@@ -1,163 +1,529 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Automóveis - Stand</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/automoveis.css">
 </head>
-<body class="bg-gray-50">
-    <div class="flex h-screen">
-        <!-- Sidebar -->
-        <div id="sidebarContainer"></div>
 
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- Header -->
-            <div id="headerContainer"></div>
+<body class="bg-light">
 
-            <!-- Page Content -->
-            <main class="flex-1 overflow-auto">
-                <div class="max-w-7xl mx-auto p-4 md:p-8">
-                    <!-- Page Header -->
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
-                        <div>
-                            <h1 class="text-3xl font-bold text-gray-900">Automóveis</h1>
-                            <p class="text-gray-600 mt-1">Gerencie o inventário de automóveis</p>
-                        </div>
-                        <button onclick="openModal('automovelModal')" class="mt-4 md:mt-0 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center space-x-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                            <span>Novo Automóvel</span>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <h5 style="margin: 0; color: #1f2937;">Stand</h5>
+                    <small style="color: #6b7280;">Dashboard</small>
+                </div>
+            </div>
+            <button class="btn btn-link p-0 d-lg-none" onclick="closeSidebar()" style="color: #6b7280;">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link" style="background-color: #f3f4f6; color: #2563eb;">
+                <i class="bi bi-house-door"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="automoveis.html" class="nav-link">
+                <i class="bi bi-car-front"></i>
+                <span>Automóveis</span>
+            </a>
+            <a href="clientes.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Clientes</span>
+            </a>
+            <a href="pagamentos.html" class="nav-link">
+                <i class="bi bi-credit-card"></i>
+                <span>Pagamentos</span>
+            </a>
+            <a href="website.html" class="nav-link">
+                <i class="bi bi-globe"></i>
+                <span>Website</span>
+            </a>
+            <a href="relatorios.html" class="nav-link">
+                <i class="bi bi-bar-chart"></i>
+                <span>Relatórios</span>
+            </a>
+        </nav>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-user">
+            <div class="user-avatar" id="userInitial">A</div>
+            <div class="user-info">
+                <p class="name" id="userName">Admin</p>
+                <p class="role" id="userRole">Administrador</p>
+            </div>
+            <button class="btn btn-link p-0" onclick="logout()" title="Sair" style="color: #6b7280;">
+                <i class="bi bi-box-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="toggle-sidebar-btn" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h1 class="h4 mb-0" id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="input-group" style="max-width: 300px; display: none;">
+                        <span class="input-group-text bg-light border-0">
+                            <i class="bi bi-search text-secondary"></i>
+                        </span>
+                        <input type="text" class="form-control bg-light border-0" placeholder="Pesquisar...">
+                    </div>
+                    <button class="btn btn-link position-relative p-0" style="color: #4b5563;">
+                        <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" style="width: 8px; height: 8px;"></span>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn btn-link p-0 d-flex align-items-center gap-2" style="color: #4b5563;" data-bs-toggle="dropdown">
+                            <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.75rem;" id="headerUserInitial">A</div>
+                            <i class="bi bi-chevron-down" style="font-size: 0.75rem;"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Definições</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Sair</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-4 p-md-5">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="page-header mb-4 d-flex align-items-center justify-content-between">
+                    <div class="page-title">
+                        <h1>Automóveis</h1>
+                        <p>Gerencie o inventário de automóveis</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCarModal">
+                            <i class="bi bi-plus-lg me-2"></i>Adicionar
                         </button>
                     </div>
+                </div>
 
-                    <!-- Table -->
-                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-gray-50 border-b border-gray-200">
-                                    <tr>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Marca</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Modelo</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Combustível</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden md:table-cell">KM</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden lg:table-cell">Cor</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden lg:table-cell">Estado</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Preço</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Status</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-200">
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Toyota</td>
-                                        <td class="px-6 py-4 text-gray-600">Corolla</td>
-                                        <td class="px-6 py-4 text-gray-600">Gasolina</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">45.200</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Preto</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Novo</span></td>
-                                        <td class="px-6 py-4 text-gray-900 font-medium">5.500.000 AOA</td>
-                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span></td>
-                                        <td class="px-6 py-4">
-                                            <div class="flex space-x-2">
-                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
+                <!-- Table -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-secondary fw-6">Marca</th>
+                                    <th class="text-secondary fw-6">Modelo</th>
+                                    <th class="text-secondary fw-6">Combustível</th>
+                                    <th class="text-secondary fw-6">KM</th>
+                                    <th class="text-secondary fw-6">Cor</th>
+                                    <th class="text-secondary fw-6">Estado</th>
+                                    <th class="text-secondary fw-6">Preço</th>
+                                    <th class="text-secondary fw-6">Status</th>
+                                    <th class="text-secondary fw-6">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-500">Toyota</td>
+                                    <td>Corolla</td>
+                                    <td>Gasolina</td>
+                                    <td>45.200</td>
+                                    <td>Preto</td>
+                                    <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Novo</span></td>
+                                    <td class="fw-500">5.500.000 AOA</td>
+                                    <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span></td>
+                                    <td>
+                                        <a href="automovel-detalhes.html" class="btn-action" style="background-color: #dbeafe; color: #0c4a6e;">Ver</a>
+                                        <button class="btn-action" style="background-color: #f3f4f6; color: #374151;">Editar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-500">Honda</td>
+                                    <td>Civic</td>
+                                    <td>Gasolina</td>
+                                    <td>32.100</td>
+                                    <td>Branco</td>
+                                    <td><span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Usado</span></td>
+                                    <td class="fw-500">6.200.000 AOA</td>
+                                    <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span></td>
+                                    <td>
+                                        <a href="automovel-detalhes.html" class="btn-action" style="background-color: #dbeafe; color: #0c4a6e;">Ver</a>
+                                        <button class="btn-action" style="background-color: #f3f4f6; color: #374151;">Editar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-500">Hyundai</td>
+                                    <td>i30</td>
+                                    <td>Diesel</td>
+                                    <td>58.900</td>
+                                    <td>Prata</td>
+                                    <td><span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Usado</span></td>
+                                    <td class="fw-500">4.800.000 AOA</td>
+                                    <td><span class="badge-custom" style="background-color: #fee2e2; color: #991b1b;">Vendido</span></td>
+                                    <td>
+                                        <a href="automovel-detalhes.html" class="btn-action" style="background-color: #dbeafe; color: #0c4a6e;">Ver</a>
+                                        <button class="btn-action" style="background-color: #f3f4f6; color: #374151;">Editar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-500">Volkswagen</td>
+                                    <td>Golf</td>
+                                    <td>Gasolina</td>
+                                    <td>28.500</td>
+                                    <td>Cinza</td>
+                                    <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Novo</span></td>
+                                    <td class="fw-500">5.950.000 AOA</td>
+                                    <td><span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span></td>
+                                    <td>
+                                        <a href="automovel-detalhes.html" class="btn-action" style="background-color: #dbeafe; color: #0c4a6e;">Ver</a>
+                                        <button class="btn-action" style="background-color: #f3f4f6; color: #374151;">Editar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Add / Edit Car Modal -->
+                <div class="modal fade" id="addCarModal" tabindex="-1" aria-labelledby="addCarModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addCarModalLabel">Adicionar Automóvel</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                            </div>
+                            <form id="addCarForm" enctype="multipart/form-data">
+                                <input type="hidden" id="editingRowIndex" value="">
+                                <div class="modal-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="marca" class="form-label">Marca</label>
+                                            <input type="text" class="form-control" id="marca" name="marca" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="modelo" class="form-label">Modelo</label>
+                                            <input type="text" class="form-control" id="modelo" name="modelo" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="combustivel" class="form-label">Combustível</label>
+                                            <select id="combustivel" name="combustivel" class="form-select">
+                                                <option>Gasolina</option>
+                                                <option>Diesel</option>
+                                                <option>Elétrico</option>
+                                                <option>Híbrido</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="km" class="form-label">KM</label>
+                                            <input type="number" class="form-control" id="km" name="km">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="cor" class="form-label">Cor</label>
+                                            <input type="text" class="form-control" id="cor" name="cor">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="estado" class="form-label">Estado</label>
+                                            <select id="estado" name="estado" class="form-select">
+                                                <option>Novo</option>
+                                                <option>Usado</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="preco" class="form-label">Preço (AOA)</label>
+                                            <input type="text" class="form-control" id="preco" name="preco" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="descricao" class="form-label">Descrição</label>
+                                            <textarea id="descricao" name="descricao" class="form-control" rows="3"></textarea>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="images" class="form-label">Imagens</label>
+                                            <input class="form-control" type="file" id="images" name="images" accept="image/*" multiple>
+                                            <div id="imagePreview" class="d-flex gap-2 mt-2"></div>
+                                        </div>
+
+                                        <div class="col-md-6 d-flex align-items-center">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="publicar" name="publicar">
+                                                <label class="form-check-label" for="publicar">Publicar no site</label>
                                             </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Honda</td>
-                                        <td class="px-6 py-4 text-gray-600">Civic</td>
-                                        <td class="px-6 py-4 text-gray-600">Gasolina</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">32.100</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Branco</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Usado</span></td>
-                                        <td class="px-6 py-4 text-gray-900 font-medium">6.200.000 AOA</td>
-                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span></td>
-                                        <td class="px-6 py-4">
-                                            <div class="flex space-x-2">
-                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Hyundai</td>
-                                        <td class="px-6 py-4 text-gray-600">i30</td>
-                                        <td class="px-6 py-4 text-gray-600">Diesel</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">58.900</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Prata</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Usado</span></td>
-                                        <td class="px-6 py-4 text-gray-900 font-medium">4.800.000 AOA</td>
-                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Vendido</span></td>
-                                        <td class="px-6 py-4">
-                                            <div class="flex space-x-2">
-                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Volkswagen</td>
-                                        <td class="px-6 py-4 text-gray-600">Golf</td>
-                                        <td class="px-6 py-4 text-gray-600">Gasolina</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">28.500</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Cinza</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Novo</span></td>
-                                        <td class="px-6 py-4 text-gray-900 font-medium">5.950.000 AOA</td>
-                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span></td>
-                                        <td class="px-6 py-4">
-                                            <div class="flex space-x-2">
-                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-primary">Salvar</button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
-            </main>
-        </div>
+            </div>
+        </main>
     </div>
 
-    <!-- Modals -->
-    <div id="modalsContainer"></div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Load Components -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            fetch('../components/sidebar.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('sidebarContainer').innerHTML = html;
-                    const scripts = document.getElementById('sidebarContainer').querySelectorAll('script');
-                    scripts.forEach(script => eval(script.textContent));
-                });
+        // Sidebar functions
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('hidden');
+            overlay.classList.toggle('show');
+        }
 
-            fetch('../components/header.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('headerContainer').innerHTML = html;
-                    document.getElementById('pageTitle').textContent = 'Automóveis';
-                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
-                    scripts.forEach(script => eval(script.textContent));
-                });
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.add('hidden');
+            overlay.classList.remove('show');
+        }
 
-            fetch('../components/modals.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('modalsContainer').innerHTML = html;
-                    document.getElementById('automovelModalTitle').textContent = 'Novo Automóvel';
-                    const scripts = document.getElementById('modalsContainer').querySelectorAll('script');
-                    scripts.forEach(script => eval(script.textContent));
+        // Close sidebar when clicking on overlay
+        document.addEventListener('DOMContentLoaded', function () {
+            const overlay = document.getElementById('sidebarOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+
+            // Update user info
+            const userType = getUserType ? getUserType() : 'admin';
+            const userName = document.getElementById('userName');
+            const userRole = document.getElementById('userRole');
+            const userInitial = document.getElementById('userInitial');
+
+            if (userType === 'vendedor') {
+                userName.textContent = 'João Silva';
+                userRole.textContent = 'Vendedor';
+                userInitial.textContent = 'J';
+            } else {
+                userName.textContent = 'Admin';
+                userRole.textContent = 'Administrador';
+                userInitial.textContent = 'A';
+            }
+        });
+
+        // Table & modal: images, add, edit, publish
+        document.addEventListener('DOMContentLoaded', function () {
+            const tbody = document.querySelector('.table-card table tbody');
+            if (!tbody) return;
+
+            // Ensure each existing row has an image cell at index 0
+            Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+                const firstCell = tr.querySelector('td');
+                if (!firstCell) return;
+                // if first cell is not an image cell, insert one
+                if (!firstCell.classList.contains('img-cell')) {
+                    const imgTd = document.createElement('td');
+                    imgTd.classList.add('img-cell', 'align-middle');
+                    imgTd.innerHTML = '<img src="" alt="" class="img-thumbnail" style="width:60px;height:40px;object-fit:cover;display:none;">';
+                    tr.insertBefore(imgTd, firstCell);
+                }
+                // update action buttons to Bootstrap style if necessary
+                const actionsTd = tr.querySelector('td:last-child');
+                if (actionsTd && !actionsTd.querySelector('.edit-btn')) {
+                    actionsTd.innerHTML = `
+                        <a href="automovel-detalhes.html" class="btn btn-sm btn-info text-white me-1">Ver</a>
+                        <button class="btn btn-sm btn-secondary edit-btn me-1">Editar</button>
+                        <button class="btn btn-sm btn-success publish-btn">Publicar</button>
+                    `;
+                }
+            });
+
+            const form = document.getElementById('addCarForm');
+            const imageInput = document.getElementById('images');
+            const imagePreview = document.getElementById('imagePreview');
+            let editingRow = null;
+
+            function clearImagePreview() {
+                imagePreview.innerHTML = '';
+            }
+
+            imageInput && imageInput.addEventListener('change', function () {
+                clearImagePreview();
+                const files = Array.from(imageInput.files || []);
+                files.forEach(file => {
+                    const url = URL.createObjectURL(file);
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.style.width = '80px';
+                    img.style.height = '60px';
+                    img.style.objectFit = 'cover';
+                    img.className = 'img-thumbnail';
+                    imagePreview.appendChild(img);
                 });
+            });
+
+            // Delegate clicks for edit and publish
+            tbody.addEventListener('click', function (e) {
+                const editBtn = e.target.closest('.edit-btn');
+                if (editBtn) {
+                    const tr = editBtn.closest('tr');
+                    if (!tr) return;
+                    editingRow = tr;
+                    // populate form fields (columns: img, marca, modelo, combustivel, km, cor, estado, preco, status, actions)
+                    const cells = tr.children;
+                    document.getElementById('marca').value = (cells[1] && cells[1].textContent.trim()) || '';
+                    document.getElementById('modelo').value = (cells[2] && cells[2].textContent.trim()) || '';
+                    document.getElementById('combustivel').value = (cells[3] && cells[3].textContent.trim()) || '';
+                    document.getElementById('km').value = (cells[4] && cells[4].textContent.trim()) || '';
+                    document.getElementById('cor').value = (cells[5] && cells[5].textContent.trim()) || '';
+                    // estado text inside span
+                    const estadoSpan = cells[6] && cells[6].querySelector('span');
+                    if (estadoSpan) document.getElementById('estado').value = estadoSpan.textContent.trim();
+                    document.getElementById('preco').value = (cells[7] && cells[7].textContent.replace('AOA','').trim()) || '';
+                    // status
+                    const statusSpan = cells[8] && cells[8].querySelector('span');
+                    document.getElementById('publicar').checked = statusSpan && statusSpan.textContent.toLowerCase().includes('disponível');
+
+                    // show image in preview if exists
+                    clearImagePreview();
+                    const imgEl = cells[0] && cells[0].querySelector('img');
+                    if (imgEl && imgEl.src) {
+                        const img = document.createElement('img');
+                        img.src = imgEl.src;
+                        img.style.width = '80px';
+                        img.style.height = '60px';
+                        img.style.objectFit = 'cover';
+                        img.className = 'img-thumbnail';
+                        imagePreview.appendChild(img);
+                    }
+
+                    // update modal title and show
+                    document.getElementById('addCarModalLabel').textContent = 'Editar Automóvel';
+                    const modalEl = document.getElementById('addCarModal');
+                    const bsModal = new bootstrap.Modal(modalEl);
+                    bsModal.show();
+                    return;
+                }
+
+                const publishBtn = e.target.closest('.publish-btn');
+                if (publishBtn) {
+                    const tr = publishBtn.closest('tr');
+                    if (!tr) return;
+                    const statusCell = tr.children[8];
+                    const current = statusCell && statusCell.textContent.trim().toLowerCase();
+                    if (current.includes('disponível') || current === '') {
+                        // mark as published
+                        statusCell.innerHTML = '<span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Publicado</span>';
+                        publishBtn.textContent = 'Publicado';
+                        publishBtn.classList.remove('btn-success');
+                        publishBtn.classList.add('btn-outline-success');
+                        publishBtn.disabled = true;
+                    } else {
+                        // toggle back
+                        statusCell.innerHTML = '<span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span>';
+                        publishBtn.textContent = 'Publicar';
+                        publishBtn.classList.remove('btn-outline-success');
+                        publishBtn.classList.add('btn-success');
+                        publishBtn.disabled = false;
+                    }
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const data = new FormData(form);
+                const marca = data.get('marca') || '';
+                const modelo = data.get('modelo') || '';
+                const combustivel = data.get('combustivel') || '';
+                const km = data.get('km') || '';
+                const cor = data.get('cor') || '';
+                const estado = data.get('estado') || '';
+                const preco = data.get('preco') || '';
+                const publicar = data.get('publicar') ? true : false;
+
+                // determine image url (first file)
+                let imageUrl = '';
+                const files = imageInput.files;
+                if (files && files.length > 0) {
+                    imageUrl = URL.createObjectURL(files[0]);
+                }
+
+                if (editingRow) {
+                    const cells = editingRow.children;
+                    // ensure image cell exists
+                    let imgCell = cells[0];
+                    if (!imgCell || !imgCell.classList.contains('img-cell')) {
+                        imgCell = document.createElement('td');
+                        imgCell.classList.add('img-cell', 'align-middle');
+                        editingRow.insertBefore(imgCell, editingRow.firstChild);
+                    }
+                    if (imageUrl) {
+                        imgCell.innerHTML = `<img src="${imageUrl}" class="img-thumbnail" style="width:60px;height:40px;object-fit:cover;">`;
+                    }
+
+                    cells[1].textContent = marca;
+                    cells[2].textContent = modelo;
+                    cells[3].textContent = combustivel;
+                    cells[4].textContent = km;
+                    cells[5].textContent = cor;
+                    cells[6].innerHTML = `<span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">${estado}</span>`;
+                    cells[7].textContent = preco + ' AOA';
+                    cells[8].innerHTML = publicar ? '<span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Publicado</span>' : '<span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span>';
+
+                    // reset
+                    editingRow = null;
+                } else {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="img-cell align-middle">${imageUrl ? `<img src="${imageUrl}" class="img-thumbnail" style="width:60px;height:40px;object-fit:cover;">` : '<img src="" class="img-thumbnail" style="width:60px;height:40px;object-fit:cover;display:none;">'}</td>
+                        <td class="fw-500">${marca}</td>
+                        <td>${modelo}</td>
+                        <td>${combustivel}</td>
+                        <td>${km}</td>
+                        <td>${cor}</td>
+                        <td><span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">${estado}</span></td>
+                        <td class="fw-500">${preco} AOA</td>
+                        <td>${publicar ? '<span class="badge-custom" style="background-color: #dbeafe; color: #0c4a6e;">Publicado</span>' : '<span class="badge-custom" style="background-color: #dcfce7; color: #166534;">Disponível</span>'}</td>
+                        <td>
+                            <a href="automovel-detalhes.html" class="btn btn-sm btn-info text-white me-1">Ver</a>
+                            <button class="btn btn-sm btn-secondary edit-btn me-1">Editar</button>
+                            <button class="btn btn-sm btn-success publish-btn">${publicar ? 'Publicado' : 'Publicar'}</button>
+                        </td>
+                    `;
+
+                    tbody.prepend(tr);
+                }
+
+                // hide modal
+                const modalEl = document.getElementById('addCarModal');
+                const bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                bsModal.hide();
+
+                form.reset();
+                clearImagePreview();
+                document.getElementById('addCarModalLabel').textContent = 'Adicionar Automóvel';
+            });
         });
     </script>
     <script src="../assets/js/app.js"></script>
 </body>
+
 </html>

@@ -1,134 +1,280 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clientes - Stand</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../assets/css/global.css">
+    <style>
+        body { background-color: #f9fafb; }
+        .sidebar { position: fixed; left:0; top:0; width:250px; height:100vh; background:white; border-right:1px solid #e5e7eb; overflow-y:auto; z-index:950; }
+        .sidebar-user { position:absolute; bottom:0; left:0; right:0; padding:1.25rem; border-top:1px solid #e5e7eb; background:#f9fafb; }
+        .main-content { margin-left:250px; min-height:100vh; }
+        .header { background:white; border-bottom:1px solid #e5e7eb; padding:1rem 1.5rem; position:sticky; top:0; z-index:100; }
+        .table-card { background:white; border-radius:.5rem; border:1px solid #e5e7eb; overflow:hidden; }
+        .badge-custom { padding:.35rem .75rem; border-radius:9999px; font-weight:600; font-size:.75rem; }
+        @media (max-width:991px) { .main-content { margin-left:0; } .sidebar-user { display:none; } }
+    </style>
 </head>
-<body class="bg-gray-50">
-    <div class="flex h-screen">
-        <!-- Sidebar -->
-        <div id="sidebarContainer"></div>
 
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- Header -->
-            <div id="headerContainer"></div>
-
-            <!-- Page Content -->
-            <main class="flex-1 overflow-auto">
-                <div class="max-w-7xl mx-auto p-4 md:p-8">
-                    <!-- Page Header -->
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
-                        <div>
-                            <h1 class="text-3xl font-bold text-gray-900">Clientes</h1>
-                            <p class="text-gray-600 mt-1">Gerencie seus clientes</p>
-                        </div>
-                        <button class="mt-4 md:mt-0 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center space-x-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                            <span>Novo Cliente</span>
-                        </button>
-                    </div>
-
-                    <!-- Table -->
-                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-gray-50 border-b border-gray-200">
-                                    <tr>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Nome</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden md:table-cell">Telefone</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden lg:table-cell">Email</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Carro Comprado</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden md:table-cell">Data Compra</th>
-                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-200">
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">João Silva</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 912 345 678</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">joao@email.com</td>
-                                        <td class="px-6 py-4 text-gray-600">Toyota Corolla</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">15/01/2024</td>
-                                        <td class="px-6 py-4">
-                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Maria Santos</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 923 456 789</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">maria@email.com</td>
-                                        <td class="px-6 py-4 text-gray-600">Honda Civic</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">20/01/2024</td>
-                                        <td class="px-6 py-4">
-                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Carlos Oliveira</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 934 567 890</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">carlos@email.com</td>
-                                        <td class="px-6 py-4 text-gray-600">Volkswagen Golf</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">25/01/2024</td>
-                                        <td class="px-6 py-4">
-                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Ana Costa</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 945 678 901</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">ana@email.com</td>
-                                        <td class="px-6 py-4 text-gray-600">Hyundai i30</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">30/01/2024</td>
-                                        <td class="px-6 py-4">
-                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 transition-colors">
-                                        <td class="px-6 py-4 text-gray-900 font-medium">Pedro Martins</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 956 789 012</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">pedro@email.com</td>
-                                        <td class="px-6 py-4 text-gray-600">Toyota Corolla</td>
-                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">05/02/2024</td>
-                                        <td class="px-6 py-4">
-                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="p-4 d-flex align-items-center justify-content-between border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <div class="bg-primary text-white rounded p-2" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-check-circle"></i></div>
+                <div>
+                    <h6 class="mb-0">Stand</h6>
+                    <small class="text-muted">Painel</small>
                 </div>
-            </main>
+            </div>
+            <button class="btn btn-link d-lg-none p-0" onclick="closeSidebar()"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav class="p-3">
+            <a href="dashboard.html" class="d-flex align-items-center gap-2 p-2 rounded" style="background:#f3f4f6;color:#2563eb;"><i class="bi bi-house-door"></i> Dashboard</a>
+            <a href="automoveis.html" class="d-flex align-items-center gap-2 p-2 rounded mt-2"><i class="bi bi-car-front"></i> Automóveis</a>
+            <a href="clientes.html" class="d-flex align-items-center gap-2 p-2 rounded mt-2"><i class="bi bi-people"></i> Clientes</a>
+            <a href="pagamentos.html" class="d-flex align-items-center gap-2 p-2 rounded mt-2"><i class="bi bi-credit-card"></i> Pagamentos</a>
+        </nav>
+        <div class="sidebar-user">
+            <div class="d-flex align-items-center gap-2">
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:40px;height:40px;">A</div>
+                <div>
+                    <div id="userName" class="fw-bold">Admin</div>
+                    <div id="userRole" class="text-muted small">Administrador</div>
+                </div>
+            </div>
+            <div class="mt-2 text-end">
+                <button class="btn btn-link p-0" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+            </div>
         </div>
     </div>
 
-    <!-- Load Components -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            fetch('../components/sidebar.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('sidebarContainer').innerHTML = html;
-                    const scripts = document.getElementById('sidebarContainer').querySelectorAll('script');
-                    scripts.forEach(script => eval(script.textContent));
-                });
+    <div class="main-content">
+        <header class="header d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link toggle-sidebar-btn d-lg-none p-0" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+                <h4 class="mb-0" id="pageTitle">Clientes</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link p-0" data-bs-toggle="dropdown"><div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">A</div></button>
+                    <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">Definições</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="#" onclick="logout()">Sair</a></li></ul>
+                </div>
+            </div>
+        </header>
 
-            fetch('../components/header.html')
-                .then(response => response.text())
-                .then(html => {
-                    document.getElementById('headerContainer').innerHTML = html;
-                    document.getElementById('pageTitle').textContent = 'Clientes';
-                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
-                    scripts.forEach(script => eval(script.textContent));
+        <main class="p-4 p-md-5">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div>
+                        <h1 class="h4 mb-0">Clientes</h1>
+                        <small class="text-muted">Gerencie seus clientes</small>
+                    </div>
+                    <div>
+                        <div class="d-flex gap-2">
+                            <div class="input-group">
+                                <input id="clientSearch" type="search" class="form-control" placeholder="Pesquisar clientes..." aria-label="Pesquisar clientes">
+                                <button id="clientSearchBtn" class="btn btn-outline-secondary" type="button"><i class="bi bi-search"></i></button>
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addClientModal"><i class="bi bi-person-plus me-2"></i>Novo Cliente</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nome</th>
+                                    <th class="d-none d-md-table-cell">Telefone</th>
+                                    <th class="d-none d-lg-table-cell">Email</th>
+                                    <th>Carro Comprado</th>
+                                    <th class="d-none d-md-table-cell">Data Compra</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTbody">
+                                <tr>
+                                    <td class="fw-500">João Silva</td>
+                                    <td class="d-none d-md-table-cell">+244 912 345 678</td>
+                                    <td class="d-none d-lg-table-cell">joao@email.com</td>
+                                    <td>Toyota Corolla</td>
+                                    <td class="d-none d-md-table-cell">15/01/2024</td>
+                                    <td>
+                                        <a href="cliente-detalhes.html" class="btn btn-sm btn-info text-white me-1">Ver</a>
+                                        <button class="btn btn-sm btn-secondary edit-client me-1">Editar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-500">Maria Santos</td>
+                                    <td class="d-none d-md-table-cell">+244 923 456 789</td>
+                                    <td class="d-none d-lg-table-cell">maria@email.com</td>
+                                    <td>Honda Civic</td>
+                                    <td class="d-none d-md-table-cell">20/01/2024</td>
+                                    <td>
+                                        <a href="cliente-detalhes.html" class="btn btn-sm btn-info text-white me-1">Ver</a>
+                                        <button class="btn btn-sm btn-secondary edit-client me-1">Editar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Client Modal -->
+    <div class="modal fade" id="addClientModal" tabindex="-1" aria-labelledby="addClientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addClientModalLabel">Adicionar Cliente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <form id="addClientForm">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="clientName" class="form-label">Nome</label>
+                                <input type="text" class="form-control" id="clientName" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientPhone" class="form-label">Telefone</label>
+                                <input type="text" class="form-control" id="clientPhone" name="phone">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="clientEmail" name="email">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientCar" class="form-label">Carro Comprado</label>
+                                <select id="clientCar" name="car" class="form-select">
+                                    <option value="">Selecione o carro</option>
+                                    <option>Toyota Corolla</option>
+                                    <option>Honda Civic</option>
+                                    <option>Volkswagen Golf</option>
+                                    <option>Hyundai i30</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientPayment" class="form-label">Forma de Pagamento</label>
+                                <select id="clientPayment" name="payment" class="form-select">
+                                    <option value="">Selecione</option>
+                                    <option>Dinheiro</option>
+                                    <option>Cartão</option>
+                                    <option>Transferência</option>
+                                    <option>Financiamento</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientDate" class="form-label">Data Compra</label>
+                                <input type="date" class="form-control" id="clientDate" name="date">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('d-none');
+        }
+        function closeSidebar() { document.getElementById('sidebar').classList.add('d-none'); }
+        document.addEventListener('DOMContentLoaded', function () {
+            // user info
+            const userType = window.getUserType ? getUserType() : 'admin';
+            if (userType === 'vendedor') {
+                document.getElementById('userName').textContent = 'João Silva';
+                document.getElementById('userRole').textContent = 'Vendedor';
+            }
+
+            // add client handler
+            const form = document.getElementById('addClientForm');
+            const tbody = document.getElementById('clientsTbody');
+            let editingRow = null;
+
+            tbody.addEventListener('click', function (e) {
+                const editBtn = e.target.closest('.edit-client');
+                if (editBtn) {
+                    const tr = editBtn.closest('tr');
+                    editingRow = tr;
+                    document.getElementById('clientName').value = tr.children[0].textContent.trim();
+                    document.getElementById('clientPhone').value = tr.children[1] ? tr.children[1].textContent.trim() : '';
+                    document.getElementById('clientEmail').value = tr.children[2] ? tr.children[2].textContent.trim() : '';
+                    document.getElementById('clientCar').value = tr.children[3] ? tr.children[3].textContent.trim() : '';
+                    const dateCell = tr.children[4] ? tr.children[4].textContent.trim() : '';
+                    document.getElementById('clientDate').value = dateCell ? new Date(dateCell.split('/').reverse().join('-')).toISOString().substring(0,10) : '';
+                    document.getElementById('addClientModalLabel').textContent = 'Editar Cliente';
+                    const modal = new bootstrap.Modal(document.getElementById('addClientModal'));
+                    modal.show();
+                    return;
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('clientName').value.trim();
+                const phone = document.getElementById('clientPhone').value.trim();
+                const email = document.getElementById('clientEmail').value.trim();
+                const car = document.getElementById('clientCar').value.trim();
+                const date = document.getElementById('clientDate').value;
+
+                if (editingRow) {
+                    editingRow.children[0].textContent = name;
+                    if (editingRow.children[1]) editingRow.children[1].textContent = phone;
+                    if (editingRow.children[2]) editingRow.children[2].textContent = email;
+                    if (editingRow.children[3]) editingRow.children[3].textContent = car;
+                    if (editingRow.children[4]) editingRow.children[4].textContent = date ? new Date(date).toLocaleDateString() : '';
+                    editingRow = null;
+                } else {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="fw-500">${name}</td>
+                        <td class="d-none d-md-table-cell">${phone}</td>
+                        <td class="d-none d-lg-table-cell">${email}</td>
+                        <td>${car}</td>
+                        <td class="d-none d-md-table-cell">${date ? new Date(date).toLocaleDateString() : ''}</td>
+                        <td>
+                            <a href="cliente-detalhes.html" class="btn btn-sm btn-info text-white me-1">Ver</a>
+                            <button class="btn btn-sm btn-secondary edit-client me-1">Editar</button>
+                        </td>
+                    `;
+                    tbody.prepend(tr);
+                }
+
+                const modalEl = document.getElementById('addClientModal');
+                const bsModal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                bsModal.hide();
+                form.reset();
+                document.getElementById('addClientModalLabel').textContent = 'Adicionar Cliente';
+            });
+
+            // search/filter clients
+            const searchInput = document.getElementById('clientSearch');
+            const searchBtn = document.getElementById('clientSearchBtn');
+            function filterClients() {
+                const q = searchInput.value.trim().toLowerCase();
+                Array.from(tbody.rows).forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = q === '' || text.includes(q) ? '' : 'none';
                 });
+            }
+            searchInput.addEventListener('input', filterClients);
+            searchBtn.addEventListener('click', filterClients);
         });
     </script>
-    <script src="../assets/js/app.js"></script>
 </body>
 </html>
