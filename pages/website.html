@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website - Stand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/global.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebarContainer"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div id="headerContainer"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-auto">
+                <div class="max-w-4xl mx-auto p-4 md:p-8">
+                    <!-- Page Header -->
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">Configurações do Website</h1>
+                        <p class="text-gray-600 mt-1">Gerencie as informações do seu website público</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form class="mt-8 space-y-6">
+                        <!-- Business Info -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-6">Informações da Stand</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome da Stand</label>
+                                    <input type="text" placeholder="Stand Automóveis ABC" value="Stand Automóveis ABC" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                                        <input type="tel" placeholder="+244 912 345 678" value="+244 912 345 678" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                        <input type="email" placeholder="contato@stand.com" value="contato@stand.com" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Endereço</label>
+                                    <input type="text" placeholder="Endereço completo" value="Luanda, Belas, Angola" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banner & About -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-6">Imagem e Descrição</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Banner (Upload)</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors cursor-pointer bg-gray-50">
+                                        <svg class="w-10 h-10 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                        <p class="text-gray-600 text-sm">Clique ou arraste a imagem aqui</p>
+                                        <input type="file" accept="image/*" class="hidden">
+                                    </div>
+                                    <p class="text-gray-500 text-xs mt-2">Recomendado: 1920x600px</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Sobre Nós</label>
+                                    <textarea placeholder="Descrição da sua stand..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" rows="6">Somos uma concessionária especializada em veículos de qualidade com os melhores preços do mercado. Oferecemos uma ampla seleção de automóveis novos e usados, além de serviços pós-venda de excelência.</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Display Options -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-6">Opções de Exibição</h3>
+                            
+                            <div class="space-y-4">
+                                <label class="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                    <input type="checkbox" checked class="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500">
+                                    <span class="flex-1">
+                                        <span class="text-gray-900 font-medium">Mostrar preços no website</span>
+                                        <p class="text-gray-600 text-sm">Os clientes poderão ver os preços dos automóveis</p>
+                                    </span>
+                                </label>
+
+                                <label class="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500">
+                                    <span class="flex-1">
+                                        <span class="text-gray-900 font-medium">Mostrar automóveis vendidos</span>
+                                        <p class="text-gray-600 text-sm">Os veículos marcados como vendidos aparecerão no website</p>
+                                    </span>
+                                </label>
+
+                                <label class="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                    <input type="checkbox" checked class="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500">
+                                    <span class="flex-1">
+                                        <span class="text-gray-900 font-medium">Permitir formulário de contato</span>
+                                        <p class="text-gray-600 text-sm">Os visitantes poderão enviar mensagens através do formulário</p>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Preview -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                            <h3 class="text-lg font-bold text-blue-900 mb-4">Pré-visualização do Website</h3>
+                            <p class="text-blue-800 text-sm mb-4">O seu website será exibido assim com as configurações atuais:</p>
+                            <a href="#" class="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700 font-medium">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                                <span>Visitar website público</span>
+                            </a>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex space-x-4 pt-6 border-t border-gray-200">
+                            <button type="button" class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                Guardar Alterações
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Load Components -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('../components/sidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebarContainer').innerHTML = html;
+                    const scripts = document.getElementById('sidebarContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+
+            fetch('../components/header.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('headerContainer').innerHTML = html;
+                    document.getElementById('pageTitle').textContent = 'Website';
+                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+        });
+    </script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Stand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/global.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebarContainer"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div id="headerContainer"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-auto">
+                <div class="max-w-7xl mx-auto p-4 md:p-8">
+                    <!-- Page Header -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-900">Clientes</h1>
+                            <p class="text-gray-600 mt-1">Gerencie seus clientes</p>
+                        </div>
+                        <button class="mt-4 md:mt-0 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span>Novo Cliente</span>
+                        </button>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50 border-b border-gray-200">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Nome</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden md:table-cell">Telefone</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden lg:table-cell">Email</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Carro Comprado</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden md:table-cell">Data Compra</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">João Silva</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 912 345 678</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">joao@email.com</td>
+                                        <td class="px-6 py-4 text-gray-600">Toyota Corolla</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">15/01/2024</td>
+                                        <td class="px-6 py-4">
+                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Maria Santos</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 923 456 789</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">maria@email.com</td>
+                                        <td class="px-6 py-4 text-gray-600">Honda Civic</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">20/01/2024</td>
+                                        <td class="px-6 py-4">
+                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Carlos Oliveira</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 934 567 890</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">carlos@email.com</td>
+                                        <td class="px-6 py-4 text-gray-600">Volkswagen Golf</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">25/01/2024</td>
+                                        <td class="px-6 py-4">
+                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Ana Costa</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 945 678 901</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">ana@email.com</td>
+                                        <td class="px-6 py-4 text-gray-600">Hyundai i30</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">30/01/2024</td>
+                                        <td class="px-6 py-4">
+                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Pedro Martins</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">+244 956 789 012</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">pedro@email.com</td>
+                                        <td class="px-6 py-4 text-gray-600">Toyota Corolla</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">05/02/2024</td>
+                                        <td class="px-6 py-4">
+                                            <a href="cliente-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Load Components -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('../components/sidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebarContainer').innerHTML = html;
+                    const scripts = document.getElementById('sidebarContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+
+            fetch('../components/header.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('headerContainer').innerHTML = html;
+                    document.getElementById('pageTitle').textContent = 'Clientes';
+                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+        });
+    </script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

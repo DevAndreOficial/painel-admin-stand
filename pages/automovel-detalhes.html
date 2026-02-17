@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Automóvel - Stand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/global.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebarContainer"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div id="headerContainer"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-auto">
+                <div class="max-w-5xl mx-auto p-4 md:p-8">
+                    <!-- Back Button -->
+                    <a href="automoveis.html" class="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700 mb-6 font-medium">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        <span>Voltar</span>
+                    </a>
+
+                    <!-- Page Header -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-900">Toyota Corolla</h1>
+                            <p class="text-gray-600 mt-1">2024 | Novo | Gasolina</p>
+                        </div>
+                        <button onclick="openModal('automovelModal')" class="mt-4 md:mt-0 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Editar
+                        </button>
+                    </div>
+
+                    <!-- Gallery -->
+                    <div class="mb-8">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="md:col-span-3">
+                                <div class="bg-gray-300 rounded-lg w-full h-96 flex items-center justify-center text-gray-600">
+                                    <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="bg-gray-300 rounded-lg w-full h-20 flex items-center justify-center text-gray-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="bg-gray-300 rounded-lg w-full h-20 flex items-center justify-center text-gray-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Information -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Status Section -->
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Status e Preço</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Status</p>
+                                        <p class="text-2xl font-bold text-green-600">Disponível</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Preço</p>
+                                        <p class="text-2xl font-bold text-gray-900">5.500.000 AOA</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle Details -->
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Informações do Veículo</h3>
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Marca</p>
+                                        <p class="text-gray-900 font-semibold">Toyota</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Modelo</p>
+                                        <p class="text-gray-900 font-semibold">Corolla</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Ano</p>
+                                        <p class="text-gray-900 font-semibold">2024</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Combustível</p>
+                                        <p class="text-gray-900 font-semibold">Gasolina</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Quilometragem</p>
+                                        <p class="text-gray-900 font-semibold">45.200 km</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Cor</p>
+                                        <p class="text-gray-900 font-semibold">Preto</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Estado</p>
+                                        <p class="text-gray-900 font-semibold">Novo</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 text-sm mb-1">Transmissão</p>
+                                        <p class="text-gray-900 font-semibold">Automática</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Publication Status -->
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Publicação</h3>
+                                <div class="flex items-center justify-between">
+                                    <p class="text-gray-700">Publicado no website</p>
+                                    <span class="px-4 py-2 bg-green-100 text-green-800 text-sm font-semibold rounded-full">Sim</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="space-y-6">
+                            <!-- Quick Actions -->
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Ações Rápidas</h3>
+                                <div class="space-y-3">
+                                    <button class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                        Vender
+                                    </button>
+                                    <button class="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                                        Duplicar
+                                    </button>
+                                    <button class="w-full px-4 py-2 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors font-medium">
+                                        Eliminar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Additional Info -->
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Informações Adicionais</h3>
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Criado em:</span>
+                                        <span class="text-gray-900 font-medium">15/02/2024</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Atualizado em:</span>
+                                        <span class="text-gray-900 font-medium">17/02/2024</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">ID:</span>
+                                        <span class="text-gray-900 font-medium">#AUTO-001</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalsContainer"></div>
+
+    <!-- Load Components -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('../components/sidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebarContainer').innerHTML = html;
+                    const scripts = document.getElementById('sidebarContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+
+            fetch('../components/header.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('headerContainer').innerHTML = html;
+                    document.getElementById('pageTitle').textContent = 'Toyota Corolla';
+                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+
+            fetch('../components/modals.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('modalsContainer').innerHTML = html;
+                    document.getElementById('automovelModalTitle').textContent = 'Editar Automóvel';
+                    const scripts = document.getElementById('modalsContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+        });
+    </script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

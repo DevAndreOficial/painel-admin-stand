@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automóveis - Stand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/global.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebarContainer"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div id="headerContainer"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-auto">
+                <div class="max-w-7xl mx-auto p-4 md:p-8">
+                    <!-- Page Header -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-900">Automóveis</h1>
+                            <p class="text-gray-600 mt-1">Gerencie o inventário de automóveis</p>
+                        </div>
+                        <button onclick="openModal('automovelModal')" class="mt-4 md:mt-0 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span>Novo Automóvel</span>
+                        </button>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50 border-b border-gray-200">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Marca</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Modelo</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Combustível</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden md:table-cell">KM</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden lg:table-cell">Cor</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700 hidden lg:table-cell">Estado</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Preço</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Status</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Toyota</td>
+                                        <td class="px-6 py-4 text-gray-600">Corolla</td>
+                                        <td class="px-6 py-4 text-gray-600">Gasolina</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">45.200</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Preto</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Novo</span></td>
+                                        <td class="px-6 py-4 text-gray-900 font-medium">5.500.000 AOA</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span></td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex space-x-2">
+                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Honda</td>
+                                        <td class="px-6 py-4 text-gray-600">Civic</td>
+                                        <td class="px-6 py-4 text-gray-600">Gasolina</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">32.100</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Branco</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Usado</span></td>
+                                        <td class="px-6 py-4 text-gray-900 font-medium">6.200.000 AOA</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span></td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex space-x-2">
+                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Hyundai</td>
+                                        <td class="px-6 py-4 text-gray-600">i30</td>
+                                        <td class="px-6 py-4 text-gray-600">Diesel</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">58.900</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Prata</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Usado</span></td>
+                                        <td class="px-6 py-4 text-gray-900 font-medium">4.800.000 AOA</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Vendido</span></td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex space-x-2">
+                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-6 py-4 text-gray-900 font-medium">Volkswagen</td>
+                                        <td class="px-6 py-4 text-gray-600">Golf</td>
+                                        <td class="px-6 py-4 text-gray-600">Gasolina</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden md:table-cell">28.500</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell">Cinza</td>
+                                        <td class="px-6 py-4 text-gray-600 hidden lg:table-cell"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Novo</span></td>
+                                        <td class="px-6 py-4 text-gray-900 font-medium">5.950.000 AOA</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Disponível</span></td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex space-x-2">
+                                                <a href="automovel-detalhes.html" class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded hover:bg-blue-200 transition-colors">Ver</a>
+                                                <button onclick="openModal('automovelModal')" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded hover:bg-gray-200 transition-colors">Editar</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalsContainer"></div>
+
+    <!-- Load Components -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('../components/sidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebarContainer').innerHTML = html;
+                    const scripts = document.getElementById('sidebarContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+
+            fetch('../components/header.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('headerContainer').innerHTML = html;
+                    document.getElementById('pageTitle').textContent = 'Automóveis';
+                    const scripts = document.getElementById('headerContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+
+            fetch('../components/modals.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('modalsContainer').innerHTML = html;
+                    document.getElementById('automovelModalTitle').textContent = 'Novo Automóvel';
+                    const scripts = document.getElementById('modalsContainer').querySelectorAll('script');
+                    scripts.forEach(script => eval(script.textContent));
+                });
+        });
+    </script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>
